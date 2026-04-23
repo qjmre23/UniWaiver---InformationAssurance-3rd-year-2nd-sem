@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>UnWaiver - File Integrity Monitoring and Secure Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <div class="app-background">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div id="app" class="app-shell">
+        <section id="auth-view" class="auth-view">
+            <div class="brand-panel glass-card">
+                <p class="eyebrow">Secure Vault + Integrity Monitoring</p>
+                <h1>UnWaiver</h1>
+                <p class="brand-copy">
+                    Monitor protected files, receive integrity alerts, and manage account security through a desktop experience designed for continuous oversight.
+                </p>
+                <div class="brand-metrics">
+                    <article>
+                        <span>24/7</span>
+                        <p>Real-time monitoring posture</p>
+                    </article>
+                    <article>
+                        <span>OTP</span>
+                        <p>Protected recovery and deletion flow</p>
+                    </article>
+                    <article>
+                        <span>Admin</span>
+                        <p>Elevated scanning for file operations</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="auth-panel glass-card">
+                <div class="auth-header">
+                    <p class="eyebrow">Access Portal</p>
+                    <h2 id="auth-title">Sign In</h2>
+                    <p id="auth-subtitle">Use your UnWaiver account to access the monitoring dashboard.</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication forms">
+                    <button class="tab-button active" data-auth-view="login" type="button">Login</button>
+                    <button class="tab-button" data-auth-view="register" type="button">Register</button>
+                    <button class="tab-button" data-auth-view="forgot" type="button">Recovery</button>
+                </div>
+
+                <div id="auth-feedback" class="inline-message hidden" aria-live="polite"></div>
+
+                <form id="pin-form" class="auth-form" novalidate>
+                    <label>
+                        <span>6-Digit Security PIN</span>
+                        <input id="pin-input" name="pin" type="password" maxlength="6" placeholder="******" inputmode="numeric" autocomplete="one-time-code" />
+                    </label>
+                    <div class="form-actions">
+                        <button class="primary-button" type="submit">Unlock Session</button>
+                    </div>
+                    <p class="hint-text">Required to resume your active desktop session.</p>
+                </form>
+
+                <form id="login-form" class="auth-form active" novalidate>
+                    <label>
+                        <span>Username</span>
+                        <input id="login-username" name="username" type="text" placeholder="admin" autocomplete="username" />
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+                    </label>
+                    <div class="form-actions split">
+                        <button class="primary-button" type="submit">Login</button>
+                        <button class="ghost-button" type="button" data-auth-view-target="forgot">Forgot Password</button>
+                    </div>
+                </form>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <label>
+                        <span>Full Name</span>
+                        <input id="register-name" name="name" type="text" placeholder="Avery Stone" autocomplete="name" />
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input id="register-email" name="email" type="email" placeholder="avery@unwaiver.local" autocomplete="email" />
+                    </label>
+                    <label>
+                        <span>Username</span>
+                        <input id="register-username" name="username" type="text" placeholder="avery" autocomplete="username" />
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input id="register-password" name="password" type="password" placeholder="Create a strong password" autocomplete="new-password" />
+                    </label>
+                    <div id="password-strength" class="password-strength" data-strength="weak" aria-live="polite">
+                        <div class="strength-track" aria-hidden="true">
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                        </div>
+                        <strong id="password-strength-label">Password strength: weak</strong>
+                    </div>
+                    <label>
+                        <span>6-Digit Security PIN</span>
+                        <input id="register-pin" name="pin" type="password" maxlength="6" placeholder="Create a 6-digit PIN" inputmode="numeric" autocomplete="one-time-code" />
+                    </label>
+                    <div class="privacy-acceptance">
+                        <div>
+                            <strong>Privacy policy required</strong>
+                            <p>Review how <strong>we store</strong>, <strong>protect</strong>, and <strong>scan</strong> your data before creating an account.</p>
+                        </div>
+                        <button id="open-privacy-policy-button" class="ghost-button" type="button">Review Privacy Policy</button>
+                    </div>
+                    <div id="privacy-status" class="inline-message hidden"></div>
+                    <button id="create-account-button" class="primary-button" type="submit" disabled>Create Account</button>
+                    <p class="hint-text">Your PIN is required to resume an active desktop session.</p>
+                </form>
+
+                <form id="forgot-form" class="auth-form" novalidate>
+                    <label>
+                        <span>Email</span>
+                        <input id="forgot-email" name="email" type="email" placeholder="admin@unwaiver.local" autocomplete="email" />
+                    </label>
+                    <button class="primary-button" type="submit">Send OTP</button>
+                    <p class="hint-text">A password-reset OTP will be sent to your registered email.</p>
+                </form>
+
+                <form id="reset-form" class="auth-form" novalidate>
+                    <label>
+                        <span>Email</span>
+                        <input id="reset-email" name="email" type="email" placeholder="admin@unwaiver.local" autocomplete="email" />
+                    </label>
+                    <label>
+                        <span>OTP Code</span>
+                        <input id="reset-otp" name="otp" type="text" placeholder="6-digit code" inputmode="numeric" />
+                    </label>
+                    <label>
+                        <span>New Password</span>
+                        <input id="reset-password" name="password" type="password" placeholder="Enter a new password" autocomplete="new-password" />
+                    </label>
+                    <div class="form-actions split">
+                        <button class="primary-button" type="submit">Reset Password</button>
+                        <button class="ghost-button" type="button" data-auth-view-target="login">Back to Login</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboard-view" class="dashboard-view hidden">
+            <aside class="sidebar glass-card">
+                <div>
+                    <p class="eyebrow">Control Center</p>
+                    <h2 class="sidebar-logo">UnWaiver</h2>
+                </div>
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <button class="nav-button active" data-page="dashboard" type="button">Dashboard</button>
+                    <button class="nav-button" data-page="files" type="button">Files</button>
+                    <button class="nav-button" data-page="alerts" type="button">Alerts</button>
+                    <button class="nav-button" data-page="settings" type="button">Settings</button>
+                </nav>
+                <button id="logout-button" class="logout-button" type="button">Logout</button>
+            </aside>
+
+            <main class="main-panel">
+                <header class="topbar glass-card">
+                    <div>
+                        <p class="eyebrow">File Integrity Monitoring and Secure Vault System</p>
+                        <h2 id="page-heading">Dashboard</h2>
+                    </div>
+                    <div class="topbar-stack">
+                        <div id="security-banner" class="security-banner">
+                            <strong id="security-banner-title">Monitoring security</strong>
+                            <p id="security-banner-text">Checking administrator and watcher status.</p>
+                        </div>
+                        <div class="user-chip">
+                            <span class="chip-label">Signed in as</span>
+                            <strong id="current-user-name">Operator</strong>
+                        </div>
+                    </div>
+                </header>
+
+                <section id="dashboard-page" class="page-section active">
+                    <div class="stats-grid">
+                        <article class="stat-card glass-card">
+                            <p>Total Files</p>
+                            <h3 id="stat-total-files">0</h3>
+                        </article>
+                        <article class="stat-card glass-card">
+                            <p>Safe Files</p>
+                            <h3 id="stat-safe-files">0</h3>
+                        </article>
+                        <article class="stat-card glass-card warning">
+                            <p>Compromised Files</p>
+                            <h3 id="stat-compromised-files">0</h3>
+                        </article>
+                        <article class="stat-card glass-card">
+                            <p>Recent Alerts</p>
+                            <h3 id="stat-alert-count">0</h3>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="glass-card hero-card">
+                            <div>
+                                <p class="eyebrow">Simulation</p>
+                                <h3>Validate the alerting path</h3>
+                                <p>Trigger a monitored-file simulation that records structured event details without guessing or collapsing the layout as alerts grow.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <select id="tamper-file-select" aria-label="Choose file for tamper simulation"></select>
+                                <button id="simulate-button" class="accent-button" type="button">Simulate Tampering</button>
+                            </div>
+                        </article>
+
+                        <article class="glass-card list-card">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="eyebrow">Latest Alerts</p>
+                                    <h3>Security Events</h3>
+                                </div>
+                            </div>
+                            <div id="dashboard-alert-list" class="stack-list"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="files-page" class="page-section">
+                    <article class="glass-card">
+                        <div class="section-heading files-heading">
+                            <div>
+                                <p class="eyebrow">Protected Assets</p>
+                                <h3>File Inventory</h3>
+                            </div>
+                            <div class="toolbar-actions">
+                                <button id="check-all-files-button" class="ghost-button" type="button">Check All Files</button>
+                                <button id="open-add-file-button" class="primary-button" type="button">Add File</button>
+                            </div>
+                        </div>
+                        <p class="section-copy">Sensitive file actions require an explicit confirmation with a 5-second countdown before execution.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Status</th>
+                                        <th>Last Checked</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="files-table-body"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section id="alerts-page" class="page-section">
+                    <article class="glass-card">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Incident Feed</p>
+                                <h3>Alert History</h3>
+                            </div>
+                        </div>
+                        <div id="alerts-list" class="stack-list"></div>
+                    </article>
+                </section>
+
+                <section id="settings-page" class="page-section">
+                    <div class="settings-grid">
+                        <article class="glass-card settings-card">
+                            <p class="eyebrow">Policy</p>
+                            <h3>Privacy and Data Handling</h3>
+                            <p class="section-copy">Review a detailed privacy policy covering what UnWaiver stores, how storage works, what protections are in place, and how file scanning operates.</p>
+                            <button id="open-settings-privacy-button" class="primary-button" type="button">Open Privacy Policy</button>
+                        </article>
+
+                        <article class="glass-card settings-card danger-zone">
+                            <p class="eyebrow">Permanent Action</p>
+                            <h3>Delete Account</h3>
+                            <p class="section-copy">This permanently deletes your cloud account record. The confirmation flow explains exactly what is deleted, what is not stored remotely, and requires an email OTP before completion.</p>
+                            <button id="open-delete-account-button" class="danger-button" type="button">Delete My Account</button>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </section>
+    </div>
+
+    <div id="add-file-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">New Protected File</p>
+                    <h3>Add File</h3>
+                </div>
+                <button class="icon-button" type="button" data-close-modal="add-file-modal">X</button>
+            </div>
+            <form id="add-file-form" novalidate>
+                <label>
+                    <span>File Path</span>
+                    <input id="add-file-name" name="fileName" type="text" placeholder="C:\\secure\\vault\\financial-report.pdf" />
+                </label>
+                <p class="hint-text">UnWaiver monitors this file in real time with administrator-level scanning. You will confirm this action before it is added.</p>
+                <div class="form-actions split">
+                    <button id="pick-file-button" class="ghost-button" type="button">Browse Native File Picker</button>
+                    <button class="primary-button" type="submit">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">Confirmation Required</p>
+                    <h3 id="confirm-modal-title">Sensitive Action</h3>
+                </div>
+                <button class="icon-button" type="button" data-close-modal="confirm-modal">X</button>
+            </div>
+            <p id="confirm-modal-message">Please review this action.</p>
+            <p id="confirm-modal-details" class="hint-text"></p>
+            <p id="confirm-modal-countdown" class="countdown-copy">Please wait 5 seconds before continuing.</p>
+            <div class="form-actions split">
+                <button id="confirm-remove-button" class="danger-button" type="button" disabled>Confirm</button>
+                <button class="ghost-button" type="button" data-close-modal="confirm-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacy-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card glass-card modal-card-wide">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">Detailed Policy</p>
+                    <h3>Privacy Policy</h3>
+                </div>
+                <button class="icon-button" type="button" data-close-modal="privacy-modal">X</button>
+            </div>
+            <div id="privacy-scroll" class="policy-scroll">
+                <section class="policy-section">
+                    <h4>What We Store</h4>
+                    <ul>
+                        <li><strong>Account identifiers</strong> such as your username and email address.</li>
+                        <li><strong>Password hashes</strong> and <strong>PIN hashes</strong>, never your raw password or raw PIN.</li>
+                        <li><strong>OTP records</strong> for short-lived verification workflows such as password reset or account deletion.</li>
+                        <li><strong>Local monitoring metadata</strong> such as file paths, baseline hashes, integrity state, and alert history stored on the device running UnWaiver.</li>
+                    </ul>
+                </section>
+                <section class="policy-section">
+                    <h4>How We Store It</h4>
+                    <ul>
+                        <li><strong>Cloud account records</strong> are stored in Railway-hosted MongoDB.</li>
+                        <li><strong>Desktop monitoring state</strong> is stored locally on the endpoint so scanning can track baseline hashes and event history.</li>
+                        <li><strong>One-time passwords</strong> are stored with expiration windows and limited usage semantics.</li>
+                    </ul>
+                </section>
+                <section class="policy-section">
+                    <h4>How We Protect It</h4>
+                    <ul>
+                        <li><strong>Password and PIN values are hashed</strong> with bcrypt before storage.</li>
+                        <li><strong>Only limited account fields</strong> are exposed back to the interface after login.</li>
+                        <li><strong>OTP codes expire</strong> and can be marked used so they cannot be replayed indefinitely.</li>
+                        <li><strong>Administrative privilege</strong> is requested for monitoring operations that require elevated file access on Windows.</li>
+                    </ul>
+                </section>
+                <section class="policy-section">
+                    <h4>How We Scan</h4>
+                    <ul>
+                        <li><strong>Directory watching</strong> listens for changes affecting monitored files.</li>
+                        <li><strong>Integrity checks</strong> compare current SHA-256 hashes against stored baselines.</li>
+                        <li><strong>Background scans</strong> detect missing files, changed files, archive creation, move patterns, and duplicate-like copies when resolvable.</li>
+                        <li><strong>Notifications and alerts</strong> are generated from these monitoring results and shown inside the application and desktop notification channel while the app is running.</li>
+                    </ul>
+                </section>
+                <section class="policy-section">
+                    <h4>Important Limitations</h4>
+                    <ul>
+                        <li><strong>We do not store your raw monitored file contents</strong> in Railway MongoDB.</li>
+                        <li><strong>We do not guarantee perfect forensic reconstruction</strong> of every filesystem event on every endpoint.</li>
+                        <li><strong>Monitoring continuity depends on the running desktop process</strong> unless a separate background service is installed.</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="form-actions split">
+                <button id="privacy-agree-button" class="primary-button" type="button" disabled>I Agree To The Privacy Policy</button>
+                <button class="ghost-button" type="button" data-close-modal="privacy-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-account-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card glass-card modal-card-wide">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">Permanent Deletion</p>
+                    <h3>Delete Account</h3>
+                </div>
+                <button class="icon-button" type="button" data-close-modal="delete-account-modal">X</button>
+            </div>
+
+            <div id="delete-account-stage-review" class="delete-account-stage">
+                <div id="delete-policy-scroll" class="policy-scroll">
+                    <section class="policy-section">
+                        <h4>What Will Be Deleted</h4>
+                        <ul>
+                            <li><strong>Your Railway MongoDB account record</strong> for this email address.</li>
+                            <li><strong>Your stored password hash</strong> and <strong>stored PIN hash</strong>.</li>
+                            <li><strong>Outstanding account-deletion or recovery OTP records</strong> associated with this email in the local application state.</li>
+                        </ul>
+                    </section>
+                    <section class="policy-section">
+                        <h4>What We Do Not Store Remotely</h4>
+                        <ul>
+                            <li><strong>Raw monitored file contents</strong> are not stored in Railway MongoDB.</li>
+                            <li><strong>Your actual protected documents</strong> are not uploaded into the remote account database.</li>
+                        </ul>
+                    </section>
+                    <section class="policy-section">
+                        <h4>What This Means</h4>
+                        <ul>
+                            <li><strong>This action is permanent</strong> and intended to remove your cloud account identity from UnWaiver.</li>
+                            <li><strong>You will be asked for a deletion OTP</strong> sent to your Gmail address before the deletion completes.</li>
+                            <li><strong>If you did not request this</strong>, stop here and do not continue.</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="form-actions split">
+                    <button id="delete-account-request-button" class="danger-button" type="button" disabled>Yes, Delete My Account</button>
+                    <button class="ghost-button" type="button" data-close-modal="delete-account-modal">Cancel</button>
+                </div>
+            </div>
+
+            <div id="delete-account-stage-otp" class="delete-account-stage hidden">
+                <p class="delete-otp-copy">An OTP has been sent to your Gmail. Please enter the OTP:</p>
+                <form id="delete-account-form" class="auth-form active" novalidate>
+                    <label>
+                        <span>Deletion OTP</span>
+                        <input id="delete-account-otp" name="deleteOtp" type="text" placeholder="6-digit code" inputmode="numeric" />
+                    </label>
+                    <div class="form-actions split">
+                        <button class="danger-button" type="submit">Confirm Permanent Deletion</button>
+                        <button class="ghost-button" type="button" data-delete-reset="true">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="pause-monitoring-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">Monitoring Pause</p>
+                    <h3 id="pause-monitoring-title">Pause Monitoring</h3>
+                </div>
+                <button class="icon-button" type="button" data-close-modal="pause-monitoring-modal">X</button>
+            </div>
+            <p id="pause-monitoring-copy" class="section-copy">Choose a pause duration and confirm with the OTP sent to your Gmail.</p>
+            <form id="pause-monitoring-form" novalidate>
+                <label>
+                    <span>Pause Duration</span>
+                    <select id="pause-monitoring-minutes" name="pauseMinutes">
+                        <option value="5">5 minutes</option>
+                        <option value="10">10 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">60 minutes</option>
+                    </select>
+                </label>
+                <label>
+                    <span>OTP Code</span>
+                    <input id="pause-monitoring-otp" name="pauseOtp" type="text" placeholder="6-digit code" inputmode="numeric" />
+                </label>
+                <div class="form-actions split">
+                    <button id="pause-monitoring-submit" class="primary-button" type="submit">Pause Monitoring</button>
+                    <button class="ghost-button" type="button" data-close-modal="pause-monitoring-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

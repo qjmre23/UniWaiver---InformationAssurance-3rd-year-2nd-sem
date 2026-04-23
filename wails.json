@@ -1,0 +1,9 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "UnWaiver",
+  "outputfilename": "UnWaiver",
+  "frontend:dir": "frontend",
+  "author": {
+    "name": "OpenAI Codex"
+  }
+}
